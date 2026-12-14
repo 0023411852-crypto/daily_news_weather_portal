@@ -201,7 +201,10 @@ class AdminNewsTab extends StatelessWidget {
                                     ),
                                   ),
                                   const SizedBox(height: 6),
-                                  Row(
+                                  Wrap(
+                                    crossAxisAlignment: WrapCrossAlignment.center,
+                                    spacing: 6,
+                                    runSpacing: 4,
                                     children: [
                                       Container(
                                         padding: const EdgeInsets.symmetric(
@@ -213,6 +216,8 @@ class AdminNewsTab extends StatelessWidget {
                                         ),
                                         child: Text(
                                           article.source,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                           style: const TextStyle(
                                             fontSize: 11,
                                             fontWeight: FontWeight.w600,
@@ -220,7 +225,6 @@ class AdminNewsTab extends StatelessWidget {
                                           ),
                                         ),
                                       ),
-                                      const SizedBox(width: 8),
                                       Text(
                                         article.publishedAt != null
                                             ? '${article.publishedAt!.day}/${article.publishedAt!.month}'
@@ -246,40 +250,34 @@ class AdminNewsTab extends StatelessWidget {
                                           }
 
                                           if (effectiveExpiresAt != null) {
-                                            return Padding(
-                                              padding: const EdgeInsets.only(left: 6),
-                                              child: Container(
-                                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
-                                                decoration: BoxDecoration(
-                                                  color: const Color(0xFFF59E0B).withOpacity(0.12),
-                                                  borderRadius: BorderRadius.circular(4),
-                                                ),
-                                                child: Text(
-                                                  'Hết hạn: ${effectiveExpiresAt.day}/${effectiveExpiresAt.month}',
-                                                  style: const TextStyle(
-                                                    fontSize: 10,
-                                                    color: Color(0xFFD97706),
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                            return Container(
+                                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                                              decoration: BoxDecoration(
+                                                color: const Color(0xFFF59E0B).withOpacity(0.12),
+                                                borderRadius: BorderRadius.circular(4),
+                                              ),
+                                              child: Text(
+                                                'Hết hạn: ${effectiveExpiresAt.day}/${effectiveExpiresAt.month}',
+                                                style: const TextStyle(
+                                                  fontSize: 10,
+                                                  color: Color(0xFFD97706),
+                                                  fontWeight: FontWeight.bold,
                                                 ),
                                               ),
                                             );
                                           } else {
-                                            return Padding(
-                                              padding: const EdgeInsets.only(left: 6),
-                                              child: Container(
-                                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
-                                                decoration: BoxDecoration(
-                                                  color: const Color(0xFF10B981).withOpacity(0.12),
-                                                  borderRadius: BorderRadius.circular(4),
+                                            return Container(
+                                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                                              decoration: BoxDecoration(
+                                                color: const Color(0xFF10B981).withOpacity(0.12),
+                                                borderRadius: BorderRadius.circular(4),
                                                 ),
-                                                child: const Text(
-                                                  'Lưu vĩnh viễn',
-                                                  style: TextStyle(
-                                                    fontSize: 10,
-                                                    color: Color(0xFF10B981),
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                              child: const Text(
+                                                'Lưu vĩnh viễn',
+                                                style: TextStyle(
+                                                  fontSize: 10,
+                                                  color: Color(0xFF10B981),
+                                                  fontWeight: FontWeight.bold,
                                                 ),
                                               ),
                                             );
@@ -533,7 +531,7 @@ class AdminNewsTab extends StatelessWidget {
                 const SizedBox(height: 12),
 
                 // Phụ đề
-                _buildDialogLabel('Phụ đề / Dòng mô tả ngắn'),
+                _buildDialogLabel('Phụ đề / Dòng mô tả ngắn', isRequired: true),
                 const SizedBox(height: 6),
                 TextField(
                   controller: subtitleCtrl,
@@ -544,7 +542,7 @@ class AdminNewsTab extends StatelessWidget {
                 const SizedBox(height: 12),
 
                 // Danh mục
-                _buildDialogLabel('Danh mục / Chuyên mục'),
+                _buildDialogLabel('Danh mục / Chuyên mục', isRequired: true),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -580,7 +578,7 @@ class AdminNewsTab extends StatelessWidget {
                 const SizedBox(height: 14),
 
                 // Tags
-                _buildDialogLabel('Tags / Từ khóa'),
+                _buildDialogLabel('Tags / Từ khóa', isRequired: true),
                 const SizedBox(height: 6),
                 TextField(
                   controller: tagsCtrl,
@@ -592,7 +590,7 @@ class AdminNewsTab extends StatelessWidget {
                 const SizedBox(height: 12),
 
                 // URL / Chọn ảnh
-                _buildDialogLabel('Hình ảnh đại diện bài viết (Thumbnail)'),
+                _buildDialogLabel('Hình ảnh đại diện bài viết (Thumbnail)', isRequired: true),
                 const SizedBox(height: 6),
                 Row(
                   children: [
@@ -681,7 +679,7 @@ class AdminNewsTab extends StatelessWidget {
                 const SizedBox(height: 12),
 
                 // Nguồn / Tác giả
-                _buildDialogLabel('Tác giả / Nguồn tin'),
+                _buildDialogLabel('Tác giả / Nguồn tin', isRequired: true),
                 const SizedBox(height: 6),
                 TextField(
                   controller: authorCtrl,
@@ -732,11 +730,23 @@ class AdminNewsTab extends StatelessWidget {
                 // Nút đăng
                 ElevatedButton.icon(
                   onPressed: () async {
-                    if (titleCtrl.text.trim().isEmpty) {
-                      ScaffoldMessenger.of(context).showSnackBar(
+                    if (titleCtrl.text.trim().isEmpty ||
+                        subtitleCtrl.text.trim().isEmpty ||
+                        tagsCtrl.text.trim().isEmpty ||
+                        imageUrlCtrl.text.trim().isEmpty ||
+                        descCtrl.text.trim().isEmpty ||
+                        authorCtrl.text.trim().isEmpty) {
+                      ScaffoldMessenger.of(ctx2).showSnackBar(
                         const SnackBar(
-                            content: Text('Vui lòng nhập tiêu đề bài viết'),
-                            backgroundColor: Colors.red),
+                          content: Row(
+                            children: [
+                              Icon(Icons.warning_amber_rounded, color: Colors.white, size: 20),
+                              SizedBox(width: 8),
+                              Expanded(child: Text('Bạn chưa điền đủ thông tin')),
+                            ],
+                          ),
+                          backgroundColor: Colors.red,
+                        ),
                       );
                       return;
                     }

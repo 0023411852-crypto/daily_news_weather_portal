@@ -439,25 +439,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
                   ),
                   const SizedBox(height: 16),
 
-                  // 4. Audio Reader button
-                  OutlinedButton.icon(
-                    onPressed: _toggleAudioReader,
-                    icon: Icon(
-                      _isPlayingAudio
-                          ? Icons.pause_circle_filled_rounded
-                          : Icons.volume_up_rounded,
-                      size: 20,
-                    ),
-                    label: Text(_isPlayingAudio
-                        ? 'Tạm dừng đọc bài'
-                        : 'Nghe đọc bài viết'),
-                    style: OutlinedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
+
 
                   // 5. Nội dung tóm tắt
                   Text(
